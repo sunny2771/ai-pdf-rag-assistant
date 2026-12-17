@@ -94,19 +94,20 @@ export const UPLOAD_STEPS = [
   },
   {
     title: "Vectors are stored",
-    detail: "They’re saved in Qdrant Cloud, a vector database.",
+    detail: "They’re saved in Neon postgreSql + Pgvector, a vector database.",
   },
 ];
 
 export const ASK_STEPS = [
   {
     title: "You ask a question",
-    detail: "Your question is turned into a vector with the same Gemini embeddings.",
+    detail:
+      "Your question is turned into a vector with the same Gemini embeddings.",
   },
   {
     title: "The closest chunks are found",
     detail:
-      "Qdrant runs a similarity search and returns the passages most related to your question.",
+      "Neon postgreSql + Pgvector runs a similarity search and returns the passages most related to your question.",
   },
   {
     title: "Those passages become the context",
@@ -114,7 +115,8 @@ export const ASK_STEPS = [
   },
   {
     title: "Gemini writes the answer",
-    detail: "The reply is based on your document, not on general training data.",
+    detail:
+      "The reply is based on your document, not on general training data.",
   },
 ];
 
@@ -156,7 +158,7 @@ export const STACK = [
   { role: "Job queue", tools: "BullMQ with Redis (Upstash)" },
   { role: "RAG pipeline", tools: "LangChain, semantic chunking" },
   { role: "Embeddings", tools: "Google Gemini" },
-  { role: "Vector database", tools: "Qdrant Cloud" },
+  { role: "Vector database", tools: "Neon postgreSql + Pgvector" },
   { role: "Language model", tools: "Google Gemini" },
   { role: "Hosting", tools: "Render" },
 ];
